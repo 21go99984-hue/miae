@@ -281,7 +281,7 @@ im.onload=()=>{f.classList.remove('empty');f.removeAttribute('title');f.append(i
 $('#gr').addEventListener('click',e=>{const i=e.target.closest('img');if(i){$('#lb img').src=i.src;$('#lb').classList.add('on')}});
 $('#lb').onclick=()=>$('#lb').classList.remove('on');
 /* guestbook (Supabase) — fill SB.url / SB.key, and match the RPC names + param names below to your SQL functions */
-const SB={url:'',key:'',list:'gb_list',add:'gb_add'};
+const SB={url:'https://elaxzzqitlzxiowyrytn.supabase.co',key:'sb_publishable_oLXXjIH0XvMpQWw_csrqqg_FCzhgChu',list:'gb_list',add:'gb_add'};
 const sbRpc=(fn,args)=>fetch(SB.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SB.key,Authorization:'Bearer '+SB.key,'Content-Type':'application/json'},body:JSON.stringify(args||{})}).then(async r=>{const t=await r.text();if(!r.ok)throw new Error(t);return t?JSON.parse(t):null});
 const gl=$('#gl'),gst=$('#gst');
 function drawG(rows){gl.textContent='';rows.forEach(m=>{const d=document.createElement('div');d.className='msg';const b=document.createElement('b'),s=document.createElement('small'),p=document.createElement('p');b.textContent=m.name;s.textContent=m.created_at?new Date(m.created_at).toLocaleDateString('ko-KR'):'';if(m.is_secret||m.message==null){p.className='sc';p.textContent='밀어를 속닥이는 중...'}else p.textContent=m.message;d.append(b,s,p);gl.append(d)});$('#gc').textContent=rows.length?'쌓인 마음 '+rows.length:''}
